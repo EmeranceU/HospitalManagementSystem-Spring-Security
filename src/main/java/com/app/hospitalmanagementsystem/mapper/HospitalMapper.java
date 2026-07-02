@@ -2,10 +2,13 @@ package com.app.hospitalmanagementsystem.mapper;
 
 import com.app.hospitalmanagementsystem.dto.HospitalRegistrationRequest;
 import com.app.hospitalmanagementsystem.dto.HospitalRegistrationResponse;
+import com.app.hospitalmanagementsystem.dto.HospitalResponse;
+import com.app.hospitalmanagementsystem.dto.HospitalUpdateRequest;
 import com.app.hospitalmanagementsystem.entity.Administrator;
 import com.app.hospitalmanagementsystem.entity.Hospital;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface HospitalMapper {
@@ -32,5 +35,10 @@ public interface HospitalMapper {
     @Mapping(source = "admin.fullName", target = "adminFullName")
     @Mapping(source = "admin.email", target = "adminEmail")
     HospitalRegistrationResponse toResponse(Hospital hospital, Administrator admin);
+
+    HospitalResponse toHospitalResponse(Hospital hospital);
+
+    @Mapping(target = "id", ignore = true)
+    void updateHospital(HospitalUpdateRequest request, @MappingTarget Hospital hospital);
 
 }
