@@ -6,10 +6,9 @@ import lombok.*;
 
 @Entity
 @Table(name = "hospitals", uniqueConstraints = {
-        @UniqueConstraint(columnNames = "hospitalName")
+        @UniqueConstraint(columnNames = "hospital_name")
 })
 @Data
-@RequiredArgsConstructor
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -20,13 +19,13 @@ public class Hospital {
     private Long id;
 
     @NotBlank
-    @Column(name = "hospitalName", nullable = false, unique = true)
+    @Column(name = "hospital_name", nullable = false, unique = true)
     private String hospitalName;
 
     @Column(name = "telephone")
     private String telephone;
 
-    @Column(name = "physicalAddress")
+    @Column(name = "physical_address")
     private String physicalAddress;
 
 }
